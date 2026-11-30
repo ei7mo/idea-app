@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2af7d3c6f6250a9818a74854d8f540c8",
+    "content-hash": "bc367f4dcb1ff2dbaa522e8f90e95448",
     "packages": [
         {
             "name": "brick/math",
@@ -10599,6 +10599,7 @@
             "time": "2026-11-14T23:24:35+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "revolt/event-loop",
             "version": "v1.1.0",
             "source": {
@@ -10671,6 +10672,8 @@
             "time": "2026-11-14T19:05:53+00:00"
         },
         {
+=======
+>>>>>>> 8a862c7b50a185ad413c2be29eb82a2028dd257d
             "name": "sebastian/cli-parser",
             "version": "4.2.1",
             "source": {
