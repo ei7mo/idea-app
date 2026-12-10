@@ -65,7 +65,7 @@
         
         @if ($idea->image_path)
           <div class="space-y-2">
-            <img src="{{ asset('storage/' . $idea->image_path) }}" class="w-full h-48 object-cover rounded-lg" alt="{{ $idea->title }}">
+            <img src="{{ asset('uploads/' . $idea->image_path) }}" class="w-full h-48 object-cover rounded-lg" alt="{{ $idea->title }}">
 
             <button type="submit" form="delete-image-form" class="btn btn-outlined h-10 w-full">Remove Image</button>
           </div>
