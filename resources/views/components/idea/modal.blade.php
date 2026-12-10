@@ -7,7 +7,8 @@
       newLink: '',
       links: @js(old('links', $idea->links ?? [])),
       newStep: '',
-      steps: @js(old('steps', $idea->steps->map->only(['id', 'description', 'completed'])))
+      steps: @js(old('steps', $idea->steps->map->only(['id', 'description', 'completed']))),
+      nextStepKey: 0
     }"  
     method="POST" 
     action="{{ $idea->exists ? route('idea.update', $idea) : route('idea.store') }}"
@@ -78,10 +79,10 @@
         <fieldset class="space-y-3">
           <legend class="label">Actionable Steps</legend>
 
-          <template x-for="(step, index) in steps" :key="step.id">
+          <template x-for="(step, index) in steps" :key="step.id ?? step.key ?? index">
             <div class="flex gap-x-2 items-center">
-              <input :name="`steps[$index][description]`" x-model="step.description" class="input">
-              <input type="hidden" :name="`steps[$index][completed]`" x-model="step.completed ? '1' : '0'" class="input">
+              <input :name="`steps[${index}][description]`" x-model="step.description" class="input">
+              <input type="hidden" :name="`steps[${index}][completed]`" x-model="step.completed ? '1' : '0'" class="input">
 
               <button 
                 type="button"
@@ -107,7 +108,7 @@
             <button 
               type="button" 
               @click="
-                steps.push({ description: newStep.trim(), completed: false }); newStep = '';
+                steps.push({ key: `new-${nextStepKey++}`, description: newStep.trim(), completed: false }); newStep = '';
               "
               data-test="submit-new-step-button"
               :disabled="newStep.trim().length === 0"
@@ -124,7 +125,7 @@
         <fieldset class="space-y-3">
           <legend class="label">Links</legend>
 
-          <template x-for="(link, index) in links" :key="link">
+          <template x-for="(link, index) in links" :key="index">
             <div class="flex gap-x-2 items-center">
               <input name="links[]" x-model="link" class="input">
 

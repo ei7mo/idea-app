@@ -23,9 +23,7 @@ class CreateIdea
         DB::transaction(function () use ($user, $data, $attributes) {
             $idea = $user->ideas()->create($data);
 
-            $idea->steps()->createMany(
-                collect($attributes['steps'] ?? [])->map(fn ($step) => ['description' => $step])
-            );
+            $idea->steps()->createMany($attributes['steps'] ?? []);
         });
     }
 }
